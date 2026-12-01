@@ -24,6 +24,10 @@ const length = [...ENTRY].length;
 if (length < 1 || length > 180 || ENTRY.trim().length === 0) {
   throw new Error(`entry is ${length} characters, outside the 1-180 gate`);
 }
+const words = ENTRY.trim().split(/\s+/).length;
+if (words > 25) {
+  throw new Error(`entry is ${words} words, over the about-25-words ask`);
+}
 if (ENTRY.includes("\n") || ENTRY.includes("\r")) {
   throw new Error("entry must be a single line");
 }
